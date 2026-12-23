@@ -98,10 +98,10 @@ public static class ListExtensions
 
     public static int IndexOfByID<T>(this List<T> list, T obj) where T : Object
     {
-        var id = obj.GetInstanceID();
+        var id = obj.GetEntityId();
         for (int i = 0; i < list.Count; i++)
         {
-            if (id == list[i].GetInstanceID())
+            if (id == list[i].GetEntityId())
             {
                 return i;
             }
@@ -111,10 +111,10 @@ public static class ListExtensions
 
     public static bool ContainsByID<T>(this List<T> list, T obj) where T : Object
     {
-        var id = obj.GetInstanceID();
+        var id = obj.GetEntityId();
         for (int i = 0; i < list.Count; i++)
         {
-            if (id == list[i].GetInstanceID())
+            if (id == list[i].GetEntityId())
             {
                 return true;
             }
@@ -123,10 +123,10 @@ public static class ListExtensions
     }
     public static bool AddUniqueByID<T>(this List<T> list, T obj) where T : Object
     {
-        var id = obj.GetInstanceID();
+        var id = obj.GetEntityId();
         for (int i = 0; i < list.Count; i++)
         {
-            if (id == list[i].GetInstanceID())
+            if (id == list[i].GetEntityId())
             {
                 return false;
             }
@@ -137,10 +137,10 @@ public static class ListExtensions
 
     public static bool RemoveByID<T>(this List<T> list, T obj) where T : Object
     {
-        var id = obj.GetInstanceID();
+        var id = obj.GetEntityId();
         for (int i = 0; i < list.Count; i++)
         {
-            if (id == list[i].GetInstanceID())
+            if (id == list[i].GetEntityId())
             {
                 list.RemoveAt(i);
                 return true;
@@ -151,10 +151,10 @@ public static class ListExtensions
 
     public static bool RemoveByIDSwapBack<T>(this List<T> list, T obj) where T : Object
     {
-        var id = obj.GetInstanceID();
+        var id = obj.GetEntityId();
         for (int i = 0; i < list.Count; i++)
         {
-            if (id == list[i].GetInstanceID())
+            if (id == list[i].GetEntityId())
             {
                 list.RemoveAtSwapBack(i);
                 return true;
@@ -165,11 +165,11 @@ public static class ListExtensions
 
     public static int RemoveAllByID<T>(this List<T> list, T obj) where T : Object
     {
-        var id = obj.GetInstanceID();
+        var id = obj.GetEntityId();
         var count = 0;
         for (int i = 0; i < list.Count; i++)
         {
-            if (id == list[i].GetInstanceID())
+            if (id == list[i].GetEntityId())
             {
                 list.RemoveAt(i);
                 count++;
